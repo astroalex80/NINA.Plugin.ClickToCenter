@@ -1,0 +1,192 @@
+﻿<ResourceDictionary
+    x:Class="NINA.Plugin.ClickToCenter.SlewAndCenterWithOffset.Datatemplate"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:NINA.Plugin.ClickToCenter.ClickToCenterSequenceItems"
+    xmlns:ninactrl="clr-namespace:NINA.CustomControlLibrary;assembly=NINA.CustomControlLibrary"
+    xmlns:ns="clr-namespace:NINA.Core.Locale;assembly=NINA.Core"
+    xmlns:rules="clr-namespace:NINA.Core.Utility.ValidationRules;assembly=NINA.Core"
+    xmlns:view="clr-namespace:NINA.View.Sequencer;assembly=NINA.Sequencer">
+    <DataTemplate DataType="{x:Type local:SlewAndCenterWithOffsetInstruction}">
+        <view:SequenceBlockView>
+            <view:SequenceBlockView.SequenceItemContent>
+
+                <StackPanel Orientation="Horizontal">
+
+                    <StackPanel Margin="10,0,0,0" Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="Offset X-axis" />
+                        <ninactrl:UnitTextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="Right"
+                            VerticalContentAlignment="Center"
+                            TextAlignment="Right"
+                            ToolTip="The offset in pixels along the image X-axis. Negative values move the mount to the left in respect to the image orientation, positive values move it to the right."
+                            Unit="px">
+                            <ninactrl:UnitTextBox.Text>
+                                <Binding
+                                    Mode="TwoWay"
+                                    Path="XOffsetPx"
+                                    UpdateSourceTrigger="LostFocus">
+                                    <Binding.ValidationRules>
+                                        <local:IntValidationRule />
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </ninactrl:UnitTextBox.Text>
+                        </ninactrl:UnitTextBox>
+                    </StackPanel>
+
+                    <StackPanel Margin="15,0,0,0" Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="Offset Y-axis" />
+                        <ninactrl:UnitTextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="Right"
+                            VerticalContentAlignment="Center"
+                            TextAlignment="Right"
+                            ToolTip="The offset in pixels along the image Y-axis. Negative values move the mount upward in respect to the image orientation, positive values move it downward."
+                            Unit="px">
+                            <ninactrl:UnitTextBox.Text>
+                                <Binding
+                                    Mode="TwoWay"
+                                    Path="YOffsetPx"
+                                    UpdateSourceTrigger="LostFocus">
+                                    <Binding.ValidationRules>
+                                        <local:IntValidationRule />
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </ninactrl:UnitTextBox.Text>
+                        </ninactrl:UnitTextBox>
+                    </StackPanel>
+
+                    <StackPanel Margin="15,0,0,0" Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="Pointing Tolerance" />
+                        <ninactrl:UnitTextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="Right"
+                            VerticalContentAlignment="Center"
+                            TextAlignment="Right"
+                            ToolTip="The maximum allowed deviation from the target position in pixel. Be careful when setting this value too low as it may cause multiple slew attempts."
+                            Unit="px">
+                            <ninactrl:UnitTextBox.Text>
+                                <Binding
+                                    Mode="TwoWay"
+                                    Path="ThresholdPx"
+                                    UpdateSourceTrigger="LostFocus">
+                                    <Binding.ValidationRules>
+                                        <local:IntValidationRule />
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </ninactrl:UnitTextBox.Text>
+                        </ninactrl:UnitTextBox>
+                    </StackPanel>
+
+                    <StackPanel
+                        DataContext="{Binding Coordinates}"
+                        Orientation="Horizontal"
+                        Visibility="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type view:SequenceBlockView}}, Path=DataContext.Inherited, Converter={StaticResource InverseBooleanToVisibilityCollapsedConverter}}">
+                        <TextBlock Margin="20,0,20,0" Text="|" />
+                        <TextBlock VerticalAlignment="Center" Text="{ns:Loc LblRA}" />
+                        <TextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            TextAlignment="Right">
+                            <TextBox.Text>
+                                <Binding Path="RAHours" UpdateSourceTrigger="LostFocus">
+                                    <Binding.ValidationRules>
+                                        <rules:HoursRule />
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <TextBlock VerticalAlignment="Center">h</TextBlock>
+                        <TextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            TextAlignment="Right">
+                            <TextBox.Text>
+                                <Binding Path="RAMinutes" UpdateSourceTrigger="LostFocus">
+                                    <Binding.ValidationRules>
+                                        <rules:MinutesRule />
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <TextBlock VerticalAlignment="Center">m</TextBlock>
+                        <TextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            TextAlignment="Right">
+                            <TextBox.Text>
+                                <Binding
+                                    Path="RASeconds"
+                                    StringFormat="N1"
+                                    UpdateSourceTrigger="LostFocus">
+                                    <Binding.ValidationRules>
+                                        <rules:SecondsRule />
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <TextBlock VerticalAlignment="Center">s</TextBlock>
+                        <TextBlock
+                            Margin="7.5,0,7.5,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Text="|" />
+                        <TextBlock VerticalAlignment="Center" Text="{ns:Loc LblDec}" />
+                        <TextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            TextAlignment="Right">
+                            <TextBox.Text>
+                                <MultiBinding Converter="{StaticResource DecDegreeConverter}" UpdateSourceTrigger="LostFocus">
+                                    <Binding Path="NegativeDec" />
+                                    <Binding Path="DecDegrees">
+                                        <Binding.ValidationRules>
+                                            <rules:DegreesRule />
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </MultiBinding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <TextBlock VerticalAlignment="Center">d</TextBlock>
+                        <TextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            TextAlignment="Right">
+                            <TextBox.Text>
+                                <Binding Path="DecMinutes" UpdateSourceTrigger="LostFocus">
+                                    <Binding.ValidationRules>
+                                        <rules:MinutesRule />
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <TextBlock VerticalAlignment="Center">m</TextBlock>
+                        <TextBox
+                            MinWidth="40"
+                            Margin="5,0,0,0"
+                            TextAlignment="Right">
+                            <TextBox.Text>
+                                <Binding
+                                    Path="DecSeconds"
+                                    StringFormat="N1"
+                                    UpdateSourceTrigger="LostFocus">
+                                    <Binding.ValidationRules>
+                                        <rules:SecondsRule />
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <TextBlock VerticalAlignment="Center">s</TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </view:SequenceBlockView.SequenceItemContent>
+        </view:SequenceBlockView>
+    </DataTemplate>
+</ResourceDictionary>

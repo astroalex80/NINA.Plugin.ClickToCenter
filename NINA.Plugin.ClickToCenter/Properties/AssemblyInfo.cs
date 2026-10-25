@@ -7,8 +7,8 @@ using System.Runtime.InteropServices;
 
 // [MANDATORY] The assembly versioning
 //Should be incremented for each new release build of a plugin
-[assembly: AssemblyVersion("1.1.0.1")]
-[assembly: AssemblyFileVersion("1.1.0.1")]
+[assembly: AssemblyVersion("1.2.0.1")]
+[assembly: AssemblyFileVersion("1.2.0.1")]
 
 // [MANDATORY] The name of your plugin
 [assembly: AssemblyTitle("Click To Center")]
@@ -21,7 +21,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyCompany("Alexander Wrede @astro_alex80")]
 // The product name that this plugin is part of
 [assembly: AssemblyProduct("Click To Center")]
-[assembly: AssemblyCopyright("Copyright © 2025 Alexander Wrede @astro_alex80")]
+[assembly: AssemblyCopyright("Copyright © 2026 Alexander Wrede @astro_alex80")]
 
 // The minimum Version of N.I.N.A. that this plugin is compatible with
 [assembly: AssemblyMetadata("MinimumApplicationVersion", "3.0.0.2017")]
@@ -45,15 +45,26 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyMetadata("ChangelogURL", "")]
 
 //[Optional] The url to a featured logo that will be displayed in the plugin list next to the name
-[assembly: AssemblyMetadata("FeaturedImageURL", "https://github.com/astroalex80/NINA.Plugin.ClickToCenter/blob/master/NINA.Plugin.ClickToCenter/screenshot.PNG")]
+[assembly: AssemblyMetadata("FeaturedImageURL", "")]
 //[Optional] A url to an example screenshot of your plugin in action
-[assembly: AssemblyMetadata("ScreenshotURL", "")]
+[assembly: AssemblyMetadata("ScreenshotURL", "https://raw.githubusercontent.com/astroalex80/NINA.Plugin.ClickToCenter/refs/heads/master/NINA.Plugin.ClickToCenter/screenshot.PNG")]
 //[Optional] An additional url to an example example screenshot of your plugin in action
 [assembly: AssemblyMetadata("AltScreenshotURL", "")]
 //[Optional] An in-depth description of your plugin
 [assembly: AssemblyMetadata("LongDescription", @"Select a target by right-clicking on the current image in the Click to Center dockable and hit slew and center.
+
 The plugin plate-solves the current image, converts the selected pixel position to RA/Dec coordinates, and runs a centering routine to slew/center the telescope to these coordinates. 
-Additionally you can send the coordinates of the image center or the crosshair position to the framing wizard.")]
+
+Additionally you can send the coordinates of the image center or the crosshair position to the framing wizard.
+
+The new 'Slew and Center with offset' sequencer instruction has been designed primarily for spectroscopy setups where the spectrograph slit is mechanically offset from the acquisition camera's center. 
+
+The instruction slews to the target, performs a plate solve, and calculates adjusted coordinates based on the specified X/Y pixel offsets, accounting for image rotation and meridian flips.
+
+It then performs Slew and Center, using the Pointing Tolerance (px) to define the maximum acceptable positioning error.
+The offset is defined relative to the camera's pixel axes (X positive to the right, Y positive downward), independent of the camera's position angle.
+
+This allows a fixed mechanical offset between the acquisition camera and spectrograph slit to be compensated.")]
 
 // Setting ComVisible to false makes the types in this assembly not visible
 // to COM components.  If you need to access a type in this assembly from
